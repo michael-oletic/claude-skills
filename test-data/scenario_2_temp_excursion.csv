@@ -1,0 +1,6 @@
+Timestamp,Temperature_C,Status,Signature
+2026-08-31T08:00:00Z,5.2,OK,signed
+2026-08-31T08:15:00Z,9.5,EXCURSION,signed
+2026-08-31T08:30:00Z,10.2,EXCURSION,signed
+2026-08-31T08:45:00Z,5.3,OK,signed
+2026-08-31T09:00:00Z,5.1,OK,signed
