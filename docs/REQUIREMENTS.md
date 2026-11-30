@@ -194,7 +194,7 @@ See `skills/temp-compliance-audit/references/` for PDFs.
 **Week 1**: Finalize REQUIREMENTS (this doc) + build SKILL.md prototype  
 **Week 2-3**: Build & test Skill logic against 30 test logs  
 **Week 4**: Integrate Connectors (Gmail, Notion)  
-**Week 5**: Polish, documentation, production-ready release
+**Week 5**: Polish, documentation, v1.0 release
 
 ---
 

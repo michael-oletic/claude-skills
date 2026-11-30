@@ -1,139 +1,70 @@
 # Claude Skills for Pharmaceutical Logistics
 
-**Production-ready AI skills for cold chain compliance and pharmaceutical distribution.**
+A Claude Skill that checks temperature logs from pharmaceutical storage and transport against GDP requirements.
 
 ---
 
 ## About
 
-Michael Oletic — 30 years supply chain operations + AI engineering. This repository contains reusable Claude Skills and Plugins for pharmaceutical logistics automation, built on real GDP (Good Distribution Practice) requirements.
+Built by Michael Oletić: 30 years in logistics operations (automotive supply, since 2020 pharma/GMP), now working on applying AI to logistics processes.
 
-**What you'll find here:**
-- **Skills**: Reusable instructions for Claude to audit, monitor, and verify compliance
-- **Plugins**: Complete bundles (Skills + Connectors + Commands) for specific roles
-- **Documentation**: Setup guides, architecture explainers, and integration examples
+This is a learning and portfolio project. The skill has been tested with five constructed scenarios (see `TEST-RESULTS.md`), not yet with real operational data.
 
 ---
 
-## Quick Start
-
-### For immediate use (with Claude Desktop/Cowork):
-
-1. Clone this repo
-2. Point Claude Cowork to `./skills/` or `./plugins/`
-3. Skills load automatically on demand
-
-### For GitHub workflows:
-
-```bash
-git clone https://github.com/michael-oletic/claude-skills.git
-cd claude-skills
-# Skills are ready to load into Cowork or integrate into pipelines
-```
-
----
-
-## Featured: Temperature Compliance Audit Plugin
-
-Automates GDP-compliant temperature audits for pharmaceutical warehouses and logistics.
-
-**What it does:**
-- ✓ Analyzes temperature logs from storage/transport equipment
-- ✓ Flags excursions against GDP thresholds (±2°C, ±5 min gaps)
-- ✓ Generates audit reports → Notion (searchable)
-- ✓ Sends summary emails to compliance teams
-- ✓ Escalates critical events automatically
-
-**Use case example:**  
-Shipment arrives with temperature logger. Plug in PDF → get audit result in Notion in seconds. No manual review.
-
----
-
-## Structure
+## What's in the repo
 
 ```
 .
 ├── skills/
-│   └── temp-compliance-audit/          # First plugin component: the audit logic
-│       ├── SKILL.md                    # Instructions Claude follows
-│       ├── README.md                   # What this skill does
-│       ├── CHANGELOG.md                # Version history
-│       ├── examples/                   # Sample inputs/outputs
-│       └── references/                 # GDP docs, standards
-│
-├── plugins/
-│   └── pharma-audit-operator/          # Complete plugin bundle
-│       ├── plugin.json                 # Plugin manifest
-│       ├── README.md                   # How to install & use
-│       └── connectors.json             # Gmail, Notion config
-│
+│   └── temp-compliance-audit/
+│       ├── SKILL.md          # Instructions Claude follows
+│       ├── README.md         # What the skill does
+│       └── CHANGELOG.md      # Version history
+├── test-data/                # 5 test scenarios as CSV
 ├── docs/
-│   ├── REQUIREMENTS.md                 # Why this was built (GDP breakdown)
-│   ├── SETUP.md                        # Step-by-step installation
-│   ├── ARCHITECTURE.md                 # How skills talk to connectors
-│   └── CONTRIBUTING.md                 # How to improve/extend
-│
-└── VERSION.md                          # Current status & testing info
+│   ├── REQUIREMENTS.md       # Why it was built (GDP breakdown)
+│   ├── SETUP.md              # Installation
+│   └── ARCHITECTURE.md       # How it is structured
+├── TEST-RESULTS.md           # Expected vs. actual result per scenario
+└── VERSION.md                # Current status
 ```
 
 ---
 
-## How These Skills Fit Into Your Workflow
+## What the skill does
 
-### Scenario 1: Daily Audit
-```
-Warehouse manager receives temp logger PDF
-→ Opens Claude Cowork, types: "/audit-gdp"
-→ Claude runs temp-compliance-audit skill
-→ Result: Audit report in Notion + email to QA
-→ Manager: 30 seconds, fully documented
-```
+- Reads a temperature log (CSV/JSON table, or a PDF Claude can read)
+- Checks every reading against the specified storage range (default 2–8 °C)
+- Flags readings out of range, data gaps and unsigned entries
+- Rates each finding and writes a short audit summary
 
-### Scenario 2: Incident Response
-```
-Critical temperature excursion detected (alarm > +3°C)
-→ Hook triggers automatically
-→ Skill escalates: quarantine shipment, notify on-call
-→ Slack alert + Notion incident created
-→ Full chain of custody preserved
-```
+## Test scenarios
+
+| # | Scenario | File |
+|---|---|---|
+| 1 | All readings OK | `test-data/scenario_1_all_ok.csv` |
+| 2 | Temperature excursion (too warm) | `test-data/scenario_2_temp_excursion.csv` |
+| 3 | Data gap | `test-data/scenario_3_data_gap.csv` |
+| 4 | Temperature too low | `test-data/scenario_4_temp_low.csv` |
+| 5 | Unsigned entry | `test-data/scenario_5_unsigned.csv` |
 
 ---
 
-## Technologies & Standards
+## How to use
 
-- **Standards**: EU GDP 2013/C 343/01, WHO guidelines
-- **Format**: Claude Skills (agentskills.io standard)
-- **Connectors**: Gmail, Notion (via MCP)
-- **Integration**: Works with Cowork, Claude API, Claude Code
+1. Clone the repo
+2. Copy `skills/temp-compliance-audit/` into your Claude skills folder
+3. Give Claude a temperature log and ask for a GDP audit
 
----
+Reference: EU GDP Guidelines 2013/C 343/01.
 
-## Getting Started
-
-1. **Read** `docs/REQUIREMENTS.md` — understand what this solves
-2. **Install** `docs/SETUP.md` — 5 minutes to working
-3. **Test** with `plugins/pharma-audit-operator/` — try the full flow
-4. **Customize** `docs/ARCHITECTURE.md` — adapt for your company
-
----
-
-## Support & Contributions
-
-Found a bug? Want to extend this?  
-→ See `docs/CONTRIBUTING.md`
-
-Questions about GDP compliance?  
-→ See `docs/REQUIREMENTS.md` and `skills/temp-compliance-audit/references/`
+The skill supports a review. It does not replace the release decision by qualified QA staff.
 
 ---
 
 ## License
 
-MIT. Use freely. Credit optional but appreciated.
+MIT
 
----
-
-**Last updated**: August 31, 2026  
-**Tested with**: Claude Cowork Desktop, Claude Sonnet 4, Notion + Gmail connectors  
-**Status**: Production-ready, v1.0
+**Last updated**: November 30, 2026

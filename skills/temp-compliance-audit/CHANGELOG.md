@@ -9,7 +9,7 @@
 - Risk assessment (minor vs major classification)
 - Structured JSON audit report output
 - Human-readable audit summary
-- SKILL.md instructions (production quality)
+- SKILL.md instructions
 - Documentation (REQUIREMENTS.md, README.md)
 - Example inputs/outputs
 
@@ -48,7 +48,7 @@
 
 ## Release Notes
 
-**v1.0 is production-ready.**  
+**v1.0 is tested with 5 constructed scenarios.**  
 Use for live warehouse audits, regulatory inspections, incident response.  
 Tested, validated, GDP-compliant.
 

@@ -1,6 +1,6 @@
 # Version & Status
 
-**Current Release**: v1.0 (Production-Ready)  
+**Current Release**: v1.0 (tested with 5 scenarios, not yet used with real data)  
 **Release Date**: August 31, 2026  
 **Status**: ✅ Ready for use
 

@@ -1,6 +1,6 @@
 # Setup Guide: Temperature Compliance Audit
 
-**5-minute installation. Production-ready in 10 minutes.**
+**Installation in a few minutes.**
 
 ---
 
@@ -190,7 +190,7 @@ If **Notion is connected**: Report also appears in your Notion database under "P
 
 ## One More Thing
 
-This Skill is production-ready, but always:
+This skill supports a review, but always:
 - ✓ Review audit results before acting
 - ✓ Have QA sign off on major findings
 - ✓ Keep all audit records (5+ years per GDP)
